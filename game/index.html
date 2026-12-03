@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LETTER TIDE — words before the tide takes them</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header id="topbar">
+      <div class="brand">🌊 LETTER TIDE</div>
+      <div class="hud">
+        <div class="hud-box"><span class="hud-label">SCORE</span><span id="hud-score">0</span></div>
+        <div class="hud-box"><span class="hud-label">TARGET</span><span id="hud-target">120</span></div>
+        <div class="hud-box"><span class="hud-label">TIME</span><span id="hud-time">1:30</span></div>
+        <div class="hud-box tide-box"><span class="hud-label">NEXT TIDE</span>
+          <div class="tide-meter"><div id="tide-fill"></div></div>
+        </div>
+      </div>
+    </header>
+
+    <main id="board-wrap">
+      <section id="howto" class="panel">
+        <h1>🌊 LETTER TIDE</h1>
+        <p class="tagline">Words before the tide takes them.</p>
+        <p class="twist"><strong>The twist:</strong> the letter grid is a beach and the tide is
+        always coming in. Every <strong>10 seconds</strong> a fresh column of letters washes in from
+        the left — and the whole right-hand column <strong>washes out to sea</strong>, letters and
+        all. Spell your words before they drown.</p>
+        <h2>How to play</h2>
+        <ol>
+          <li><strong>Click tiles</strong> (or move with arrow keys + <kbd>Space</kbd>) to trace a word through
+            touching letters — sideways, up, down or diagonal. Each tile once per word.</li>
+          <li>Words need <strong>3+ letters</strong> and must be in the wordbook.</li>
+          <li>Press <kbd>Enter</kbd> or <strong>BANK WORD</strong> to score it. Banked tiles are refilled by the sea.</li>
+          <li>★ <strong>golden letters</strong> score double. A word spanning 3+ columns earns a <strong>+5 tide bonus</strong>.</li>
+          <li>The round lasts <strong>90 seconds</strong>. Reach <strong>120 points</strong> to become a Tide Master.</li>
+        </ol>
+        <h2>Controls</h2>
+        <p class="controls">Mouse: click tiles &nbsp;·&nbsp; Arrow keys: move cursor &nbsp;·&nbsp;
+        <kbd>Space</kbd>: pick tile &nbsp;·&nbsp; <kbd>Backspace</kbd>: undo a tile &nbsp;·&nbsp;
+        <kbd>Enter</kbd>: bank word &nbsp;·&nbsp; <kbd>Esc</kbd>: clear word</p>
+        <button id="start-btn" class="big-btn">▶ &nbsp;START THE ROUND</button>
+        <p class="fine">A small original word game. No network, no account, no sound — just you, the letters and the sea.</p>
+      </section>
+
+      <section id="play" class="panel hidden">
+        <div id="word-line">
+          <span id="current-word" class="current-word">&nbsp;</span>
+          <span id="word-hint" class="word-hint">trace a word through touching tiles</span>
+        </div>
+        <div id="grid" role="grid" aria-label="letter grid"></div>
+        <div id="feedback" class="feedback">The tide is coming in — spell fast.</div>
+        <div id="action-row">
+          <button id="bank-btn" class="big-btn">BANK WORD ⏎</button>
+          <button id="clear-btn" class="small-btn">Clear (Esc)</button>
+        </div>
+        <div id="found-wrap">
+          <h3>Banked words <span id="found-count">(0)</span></h3>
+          <ul id="found-list"></ul>
+        </div>
+      </section>
+
+      <section id="endscreen" class="panel hidden">
+        <h1 id="end-title">⏱ Time — the tide went out</h1>
+        <p id="end-rating" class="end-rating"></p>
+        <div class="end-stats">
+          <div><span class="stat-num" id="end-score">0</span><span class="stat-label">points</span></div>
+          <div><span class="stat-num" id="end-words">0</span><span class="stat-label">words banked</span></div>
+          <div><span class="stat-num" id="end-best">—</span><span class="stat-label">best word</span></div>
+        </div>
+        <h3>Your words</h3>
+        <ul id="end-list"></ul>
+        <button id="again-btn" class="big-btn">↻ &nbsp;PLAY AGAIN</button>
+      </section>
+    </main>
+
+    <footer>LETTER TIDE · a tiny original word game · letters wash in from the left, out on the right</footer>
+  </div>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
